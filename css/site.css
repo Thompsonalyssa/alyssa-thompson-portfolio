@@ -111,6 +111,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .role h3{font:500 clamp(26px,2.6vw,34px)/1.15 var(--serif);margin-bottom:16px}
 .role h3 span{display:block;font:600 15px/1.4 var(--sans);color:#c9c0b3;margin-top:8px}
 .role ul li{position:relative;padding-left:20px;margin-bottom:10px;color:#e1d9cd}
+.role__awards{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 18px}
+.role .role__awards li{padding:7px 12px;margin:0;border:1px solid rgba(210,169,94,.45);border-radius:999px;font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-lt)}
+.role .role__awards li::before{display:none}
 .role ul li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--brass)}
 @media (min-width:900px){
   .exp{grid-template-columns:.85fr 1.15fr;gap:80px}
