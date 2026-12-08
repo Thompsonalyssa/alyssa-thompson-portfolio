@@ -1,7 +1,14 @@
 /* Alyssa Thompson portfolio — interactions */
 (() => {
   // Reels shown in the "On camera" grid. Each file lives in /video/reels/.
-  const REELS = [];
+  const REELS = [
+    { title: "Life insurance as a wealth tool", poster: "/video/reels/wealth.webp", mp4: "/video/reels/wealth.mp4", webm: "/video/reels/wealth.webm" },
+    { title: "The types of life insurance", poster: "/video/reels/policies.webp", mp4: "/video/reels/policies.mp4", webm: "/video/reels/policies.webm" },
+    { title: "Renters who could already buy", poster: "/video/reels/renters.webp", mp4: "/video/reels/renters.mp4", webm: "/video/reels/renters.webm" },
+    { title: "Your 401(k) is tax-later", poster: "/video/reels/401k.webp", mp4: "/video/reels/401k.mp4", webm: "/video/reels/401k.webm" },
+    { title: "If people rely on you", poster: "/video/reels/protect.webp", mp4: "/video/reels/protect.mp4", webm: "/video/reels/protect.webm" },
+    { title: "“The market is going to crash”", poster: "/video/reels/market.webp", mp4: "/video/reels/market.mp4", webm: "/video/reels/market.webm" },
+  ];
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
