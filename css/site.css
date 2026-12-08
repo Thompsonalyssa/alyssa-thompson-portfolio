@@ -194,3 +194,6 @@ ul,ol{margin:0;padding:0;list-style:none}
   .timeline::after{transform:none}
 }
 @media (min-width:900px){.hero__name{font-size:clamp(72px,8.4vw,150px)}}
+
+/* role cards slide in from the right; keep that from widening the page */
+main{overflow-x:clip}
