@@ -195,8 +195,7 @@
   // 6. On camera: reels slide up in a wave
   if (REELS.length) gsap.from(".reel", { y: 90, opacity: 0, duration: 1.1, stagger: 0.09, ease: "expo.out", scrollTrigger: { trigger: ".reels", start: "top 85%" } });
 
-  // 7. Testimonials and contact
-  gsap.from(".quote", { y: 40, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: ".quotes__list", start: "top 85%" } });
+  // 7. Contact
   gsap.from(".contact__title", { yPercent: 40, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".contact__title", start: "top 88%" } });
   gsap.fromTo(".contact__media img", { scale: 1.15 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".contact", start: "top bottom", end: "center center", scrub: true } });
 })();
