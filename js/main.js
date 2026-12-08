@@ -62,31 +62,42 @@
     });
   }
 
-  /* ---------- hero reel ---------- */
-  const hv = $(".hero__video");
-  const sound = $(".hero__sound");
-  if (hv && hv.dataset.ready === "true") {
+  /* ---------- hero background loop + reel player ---------- */
+  const tall = () => window.matchMedia("(max-aspect-ratio: 4/5)").matches;
+  const srcs = (el, o) => `<source src="${el.dataset[o + "Webm"]}" type="video/webm"><source src="${el.dataset[o + "Mp4"]}" type="video/mp4">`;
+  const loop = $(".hero__loop");
+  if (loop && !reduce) {
     const start = () => {
-      hv.poster = hv.dataset.poster || "";
-      hv.innerHTML = `<source src="${hv.dataset.webm}" type="video/webm"><source src="${hv.dataset.mp4}" type="video/mp4">`;
-      hv.load();
-      hv.addEventListener("playing", () => {
-        hv.classList.add("is-on");
-        $(".hero").classList.add("has-video");
-        $(".hero__frame").classList.add("is-video");
-        if (window.ScrollTrigger) ScrollTrigger.refresh();
-      }, { once: true });
-      if (!reduce) hv.play().catch(() => {});
-      sound.hidden = false;
+      loop.innerHTML = srcs(loop, tall() ? "v" : "h");
+      loop.load();
+      loop.addEventListener("playing", () => loop.classList.add("is-on"), { once: true });
+      loop.play().catch(() => {});
     };
-    window.addEventListener("load", () => setTimeout(start, 300), { once: true });
-    sound.addEventListener("click", () => {
-      const on = hv.muted;
-      hv.muted = !on;
-      if (on) { hv.currentTime = 0; hv.play(); }
-      sound.setAttribute("aria-pressed", String(on));
-      sound.querySelector("span").textContent = on ? "Mute" : "Play with sound";
-    });
+    if (document.readyState === "complete") setTimeout(start, 200);
+    else window.addEventListener("load", () => setTimeout(start, 200), { once: true });
+    // pause the loop while it's off screen
+    new IntersectionObserver(([e]) => {
+      if (!loop.classList.contains("is-on") || (player && player.open)) return;
+      if (e.isIntersecting) loop.play().catch(() => {}); else loop.pause();
+    }).observe($(".hero"));
+  }
+  const player = $(".player");
+  const pv = player && $(".player__video", player);
+  if (player) {
+    const open = () => {
+      const o = tall() ? "v" : "h";
+      if (pv.dataset.o !== o) { pv.dataset.o = o; pv.poster = pv.dataset[o + "Poster"]; pv.innerHTML = srcs(pv, o); pv.load(); }
+      player.showModal();
+      pv.currentTime = 0;
+      pv.muted = false;
+      pv.play().catch(() => {});
+      if (loop) loop.pause();
+    };
+    const close = () => player.close();
+    $$("[data-open-reel]").forEach((btn) => btn.addEventListener("click", open));
+    $(".player__close", player).addEventListener("click", close);
+    player.addEventListener("click", (e) => { if (e.target === player) close(); });
+    player.addEventListener("close", () => { pv.pause(); if (loop && loop.classList.contains("is-on")) loop.play().catch(() => {}); });
   }
 
   /* ---------- contact form ---------- */
@@ -149,14 +160,19 @@
     });
   };
 
-  // 1. Hero: letters rise, media wipes open, then drifts as you leave
+  // 1. Hero: letters rise over the moving background. Scrolling away, the background
+  //    eases back into a rounded card and the type lifts off, handing over to the stats.
   const name = $(".hero__name");
   splitChars(name);
   const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-  tl.from($$(".line span", name), { yPercent: 115, duration: 1.2, stagger: 0.035 })
-    .from(".hero .eyebrow, .hero__pitch, .hero__ctas", { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, "-=0.9")
-    .from(".hero__frame", { clipPath: "inset(18% 18% 18% 18% round 18px)", duration: 1.5, ease: "power4.out" }, 0.15);
-  gsap.to(".hero__frame", { yPercent: 8, scale: 0.96, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  tl.from(".hero__still, .hero__loop", { scale: 1.12, duration: 2.4, ease: "power3.out" }, 0)
+    .from($$(".line span", name), { yPercent: 115, duration: 1.2, stagger: 0.035 }, 0.2)
+    .from(".hero .eyebrow, .hero__pitch, .hero__ctas > *", { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, 0.7)
+    .from(".ticker", { opacity: 0, duration: 1.2 }, 1.1);
+  const leave = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
+  gsap.to(".hero__bg", { scale: 0.9, borderRadius: 28, yPercent: 6, ease: "none", scrollTrigger: leave });
+  gsap.to(".hero__inner", { yPercent: -18, opacity: 0, ease: "none", scrollTrigger: Object.assign({}, leave, { end: "75% top" }) });
+  gsap.to(".ticker", { opacity: 0, ease: "none", scrollTrigger: Object.assign({}, leave, { end: "30% top" }) });
 
   // 2. Stats: count up once
   $$("[data-count]").forEach((el) => {
