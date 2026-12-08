@@ -197,3 +197,4 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* role cards slide in from the right; keep that from widening the page */
 main{overflow-x:clip}
+.hero__frame.is-video{outline:1px solid rgba(243,238,230,.1);outline-offset:-1px}
