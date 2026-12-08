@@ -167,7 +167,7 @@
   const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
   tl.from(".hero__still, .hero__loop", { scale: 1.12, duration: 2.4, ease: "power3.out" }, 0)
     .from($$(".line span", name), { yPercent: 115, duration: 1.2, stagger: 0.035 }, 0.2)
-    .from(".hero .eyebrow, .hero__pitch, .hero__ctas > *", { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, 0.7)
+    .from(".hero .eyebrow, .hero__pitch, .hero__ctas", { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, 0.7)
     .from(".ticker", { opacity: 0, duration: 1.2 }, 1.1);
   const leave = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
   gsap.to(".hero__bg", { scale: 0.9, borderRadius: 28, yPercent: 6, ease: "none", scrollTrigger: leave });
