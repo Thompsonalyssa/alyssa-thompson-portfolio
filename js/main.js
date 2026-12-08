@@ -176,7 +176,7 @@
   const q = $("[data-words]");
   if (q) {
     q.innerHTML = q.textContent.split(" ").map((w) => `<span class="w">${w}</span>`).join(" ");
-    gsap.fromTo($$(".w", q), { opacity: 0.14 }, { opacity: 1, stagger: 0.08, ease: "none", scrollTrigger: { trigger: q, start: "top 80%", end: "bottom 45%", scrub: true } });
+    gsap.fromTo($$(".w", q), { opacity: 0.5 }, { opacity: 1, stagger: 0.08, ease: "none", scrollTrigger: { trigger: q, start: "top 80%", end: "bottom 45%", scrub: true } });
   }
   gsap.fromTo(".about__img--main", { yPercent: 6 }, { yPercent: -6, ease: "none", scrollTrigger: { trigger: ".about", start: "top bottom", end: "bottom top", scrub: true } });
   gsap.fromTo(".about__img--float", { yPercent: 30 }, { yPercent: -20, ease: "none", scrollTrigger: { trigger: ".about", start: "top bottom", end: "bottom top", scrub: true } });

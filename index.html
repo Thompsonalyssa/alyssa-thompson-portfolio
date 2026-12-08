@@ -26,7 +26,7 @@
 
 <link rel="preload" href="/fonts/BodoniModa-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/hero-720.webp" imagesrcset="/img/hero-720.webp 720w, /img/hero-1280.webp 1280w" imagesizes="(min-width: 900px) 46vw, 92vw">
+<link rel="preload" as="image" href="/img/hero-720.webp" imagesrcset="/img/hero-720.webp 720w, /img/hero-1280.webp 1280w" imagesizes="92vw">
 <link rel="stylesheet" href="/css/site.css">
 
 <script type="application/ld+json">
@@ -54,7 +54,7 @@
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero has-video" aria-labelledby="hero-title">
   <div class="hero__text">
     <p class="eyebrow">Charlotte, North Carolina</p>
     <h1 id="hero-title" class="hero__name"><span class="line">Alyssa</span> <span class="line"><em>Thompson</em></span></h1>
@@ -65,8 +65,8 @@
     </div>
   </div>
   <figure class="hero__media">
-    <div class="hero__frame">
-      <img class="hero__poster" src="/img/hero-720.webp" srcset="/img/hero-720.webp 720w, /img/hero-1280.webp 1280w" sizes="(min-width: 900px) 46vw, 92vw" width="720" height="1080" alt="Alyssa Thompson smiling, leaning on a kitchen counter in a staged home" fetchpriority="high">
+    <div class="hero__frame is-video">
+      <img class="hero__poster" src="/img/hero-720.webp" srcset="/img/hero-720.webp 720w, /img/hero-1280.webp 1280w" sizes="92vw" width="720" height="1080" alt="Alyssa Thompson smiling, leaning on a kitchen counter in a staged home" fetchpriority="high">
       <video class="hero__video" data-ready="true" muted loop playsinline preload="none" aria-label="Highlight reel: Alyssa on camera, her licenses and her listings"
         data-mp4="/video/hero.mp4" data-webm="/video/hero.webm" data-poster="/video/hero-poster.webp"></video>
       <button class="hero__sound" type="button" hidden aria-pressed="false">

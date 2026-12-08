@@ -71,7 +71,10 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hero__frame.is-video{aspect-ratio:16/9}
   .hero.has-video{grid-template-columns:1fr;align-content:center}
   .hero.has-video .hero__text{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:48px}
-  .hero.has-video .hero__name{grid-row:span 3}
+  .hero.has-video .hero__text > .eyebrow{grid-column:1;grid-row:1}
+  .hero.has-video .hero__name{grid-column:1;grid-row:2 / span 2;margin-bottom:0}
+  .hero.has-video .hero__pitch{grid-column:2;grid-row:2;align-self:end}
+  .hero.has-video .hero__ctas{grid-column:2;grid-row:3}
 }
 
 /* ---------- stats ---------- */
